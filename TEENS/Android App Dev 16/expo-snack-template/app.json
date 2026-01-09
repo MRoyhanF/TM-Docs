@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "expo-snack-template",
+    "slug": "expo-snack-template",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#3498db",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.anonymous.exposnacktemplate"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
