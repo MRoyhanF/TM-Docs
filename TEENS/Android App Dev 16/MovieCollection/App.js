@@ -1,35 +1,72 @@
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { SafeAreaView, StyleSheet } from 'react-native';
+import { HomeScreen, AboutScreen, ProfileScreen, ListScreen } from './src/screens';
+import { HamburgerMenu } from './src/components';
+import { Colors } from './src/constants/Colors';
+import TryCodeScreen from './src/screens/TryCodeScreen';
 
-// You can import supported modules from npm
-import { Card } from 'react-native-paper';
-
-// or any files within the Snack
-import AssetExample from './components/AssetExample';
-
+/**
+ * App - Komponen utama aplikasi
+ * Menangani navigation sederhana antar screen dengan hamburger menu
+ */
 export default function App() {
+  const [currentScreen, setCurrentScreen] = useState('Home');
+  const [menuVisible, setMenuVisible] = useState(false);
+
+  // Fungsi untuk navigasi antar screen
+  const navigateToScreen = (screenName) => {
+    setCurrentScreen(screenName);
+  };
+
+  // Fungsi untuk toggle menu
+  const toggleMenu = () => {
+    setMenuVisible(!menuVisible);
+  };
+
+  // Fungsi untuk close menu
+  const closeMenu = () => {
+    setMenuVisible(false);
+  };
+
+  // Render screen berdasarkan currentScreen
+  const renderScreen = () => {
+    const screenProps = {
+      onNavigate: navigateToScreen,
+      onMenuPress: toggleMenu,
+    };
+
+    switch (currentScreen) {
+      case 'Home':
+        return <HomeScreen {...screenProps} />;
+      case 'About':
+        return <AboutScreen {...screenProps} />;
+      case 'Profile':
+        return <ProfileScreen {...screenProps} />;
+      case 'List':
+        return <ListScreen {...screenProps} />;
+      case 'Try':
+        return <TryCodeScreen {...screenProps} />;
+      default:
+        return <HomeScreen {...screenProps} />;
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.paragraph}>
-        Change code in the editor and watch it change on your phone! Save to get a shareable url.
-      </Text>
-      <Card>
-        <AssetExample />
-      </Card>
-    </View>
+    <SafeAreaView style={styles.container}>
+      {renderScreen()}
+      <HamburgerMenu
+        visible={menuVisible}
+        onClose={closeMenu}
+        onNavigate={navigateToScreen}
+        currentScreen={currentScreen}
+      />
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    backgroundColor: '#ecf0f1',
-    padding: 8,
-  },
-  paragraph: {
-    margin: 24,
-    fontSize: 18,
-    fontWeight: 'bold',
-    textAlign: 'center',
+    backgroundColor: Colors.background,
   },
 });
